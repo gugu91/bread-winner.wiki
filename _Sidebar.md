@@ -17,7 +17,7 @@
 [installing]: https://github.com/gugu91/bread-winner/wiki/Installing
 [setup]: https://github.com/gugu91/bread-winner/wiki/Setup
 [configuration]: https://github.com/gugu91/bread-winner/wiki/Configuration
-[workItems]: https://github.com/gugu91/bread-winner/wiki/WorkItems
+[workItems]: https://github.com/gugu91/bread-winner/wiki/Work-Items
 [producers]: https://github.com/gugu91/bread-winner/wiki/Producers
 [consumers]: https://github.com/gugu91/bread-winner/wiki/Consumers
 [scheduledJobs]: https://github.com/gugu91/bread-winner/wiki/ScheduledJobs
