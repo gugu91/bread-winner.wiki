@@ -3,7 +3,7 @@
 
 To install, you can use the related nuget package.
 ```powershell
-Install-Package BreadWinner -Version 0.5.0
+Install-Package BreadWinner
 ```
 ## Setup
 Setup is pretty easy providing that:
