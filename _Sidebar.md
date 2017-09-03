@@ -1,6 +1,9 @@
 # [Bread Winner][home]
 
-**[Justification][justification]**
+**Getting started**
+* [Installing][installing]
+* [Setup][setup]
+* [Configuration][configuration]
 
 **Components**
 * [Work Items][workItems]
@@ -9,7 +12,9 @@
 **[Setup][setup]**
 
 [home]: https://github.com/gugu91/bread-winner/wiki
-[justification]: https://github.com/gugu91/bread-winner/wiki/Justification
+[installing]: https://github.com/gugu91/bread-winner/wiki/Installing
+[setup]: https://github.com/gugu91/bread-winner/wiki/Setup
+[configuration]: https://github.com/gugu91/bread-winner/wiki/Configuration
 [workItems]: https://github.com/gugu91/bread-winner/wiki/WorkItems
 [producers]: https://github.com/gugu91/bread-winner/wiki/Producers
 [setup]: https://github.com/gugu91/bread-winner/wiki/Setup
