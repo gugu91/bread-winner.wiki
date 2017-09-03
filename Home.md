@@ -16,5 +16,5 @@ The overhead of creating threads is minimal and mainly affects memory. The consu
 
 To install, you can use the related nuget package.
 ```powershell
-Install-Package BreadWinner -Version 0.5.0
+Install-Package BreadWinner
 ```
