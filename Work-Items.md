@@ -10,6 +10,7 @@ public interface IWorkItem
     WorkItemStatus WorkItemStatus { get; }
 }
 ```
+Concrete work items will have to implement a get only Id property (a unique identifier for every work item) and another get only property WorkItemStatus, expressing the status of the work item (scheduled, successful or failed). More importantly, will have to override the Do method, which is actually responsible of doing the work.
 
 ## Batches
 
