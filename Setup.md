@@ -17,3 +17,4 @@ workerPool.Add(consumers);
 workerPool.Start(yourCancellationToken);
 
 ```
+[configuration]: https://github.com/gugu91/bread-winner/wiki/Configuration
