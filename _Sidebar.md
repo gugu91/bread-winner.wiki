@@ -1,11 +1,11 @@
 # [Bread Winner][home]
 
-## [Justification][justification]
+**[Justification][justification]**
 
-## Components
+**Components**
 * [Work Items][workItems]
 
-## [Setup][setup]
+**[Setup][setup]**
 
 [home]: https://github.com/gugu91/bread-winner/wiki
 [justification]: https://github.com/gugu91/bread-winner/wiki/Justification
