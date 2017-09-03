@@ -1,5 +1,7 @@
 # [Bread Winner][home]
+
 [Justification][justification]
+
 [Components][components]
 
 [home]: https://github.com/gugu91/bread-winner/wiki
