@@ -8,6 +8,10 @@
 **Components**
 * [Work Items][workItems]
 * [Producers][producers]
+* [Consumers][consumers]
+* [Scheduled Jobs][scheduledJobs]
+* [Worker Pool][workerPool]
+* [Worker Factory][workerFactory]
 
 [home]: https://github.com/gugu91/bread-winner/wiki
 [installing]: https://github.com/gugu91/bread-winner/wiki/Installing
@@ -15,4 +19,8 @@
 [configuration]: https://github.com/gugu91/bread-winner/wiki/Configuration
 [workItems]: https://github.com/gugu91/bread-winner/wiki/WorkItems
 [producers]: https://github.com/gugu91/bread-winner/wiki/Producers
+[consumers]: https://github.com/gugu91/bread-winner/wiki/Consumers
+[scheduledJobs]: https://github.com/gugu91/bread-winner/wiki/ScheduledJobs
+[workerPool]: https://github.com/gugu91/bread-winner/wiki/WorkerPool
+[workerFactory]: https://github.com/gugu91/bread-winner/wiki/WorkerFactory
 [setup]: https://github.com/gugu91/bread-winner/wiki/Setup
