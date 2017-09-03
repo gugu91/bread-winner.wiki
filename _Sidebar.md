@@ -9,8 +9,6 @@
 * [Work Items][workItems]
 * [Producers][producers]
 
-**[Setup][setup]**
-
 [home]: https://github.com/gugu91/bread-winner/wiki
 [installing]: https://github.com/gugu91/bread-winner/wiki/Installing
 [setup]: https://github.com/gugu91/bread-winner/wiki/Setup
