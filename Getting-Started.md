@@ -27,3 +27,6 @@ workerPool.Start(yourCancellationToken);
 ```
 
 ## <a name="Configuration"></a>Configuration
+
+[workItems]: https://github.com/gugu91/bread-winner/wiki/WorkItems
+[producers]: https://github.com/gugu91/bread-winner/wiki/Producers
