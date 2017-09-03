@@ -18,6 +18,6 @@ workerPool.Start(yourCancellationToken);
 
 ```
 
-## Setup in Owin
+## Using Bread Winner in Owin
 
 [configuration]: https://github.com/gugu91/bread-winner/wiki/Configuration
