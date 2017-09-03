@@ -31,7 +31,8 @@ public class YourBatchedWorkItem : AbstractBatchedWorkItem
 
     protected override void DoFinally(CancellationToken cancellationToken)
     {
-        // Do in the last work item only (every other element is guranteed to be finished)
+        // Do in the last work item only
+        // (every other element is guranteed to be finished)
     }
 }
 ```
