@@ -20,7 +20,7 @@
 [workItems]: https://github.com/gugu91/bread-winner/wiki/Work-Items
 [producers]: https://github.com/gugu91/bread-winner/wiki/Producers
 [consumers]: https://github.com/gugu91/bread-winner/wiki/Consumers
-[scheduledJobs]: https://github.com/gugu91/bread-winner/wiki/ScheduledJobs
-[workerPool]: https://github.com/gugu91/bread-winner/wiki/WorkerPool
-[workerFactory]: https://github.com/gugu91/bread-winner/wiki/WorkerFactory
+[scheduledJobs]: https://github.com/gugu91/bread-winner/wiki/Scheduled-Jobs
+[workerPool]: https://github.com/gugu91/bread-winner/wiki/Worker-Pool
+[workerFactory]: https://github.com/gugu91/bread-winner/wiki/Worker-Factory
 [setup]: https://github.com/gugu91/bread-winner/wiki/Setup
