@@ -44,6 +44,7 @@ public class YourBatchedWorkItem : AbstractBatchedWorkItem
         } catch(Exception e)
         {
             // Do something with e
+
             WorkItemStatus = WorkItemStatus.Failed;
             Result = exceptionResult;
         }
