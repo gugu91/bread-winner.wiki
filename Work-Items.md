@@ -3,31 +3,51 @@ The first thing you will need is to create a Work Item that will have implement 
 ```csharp
 public interface IWorkItem
 {
-    string Id { get; }
-
     void Do(CancellationToken cancellationToken);
-
-    WorkItemStatus WorkItemStatus { get; }
 }
 ```
-Concrete work items will have to implement a get only Id property (a unique identifier for every work item) and another get only property WorkItemStatus, expressing the status of the work item (scheduled, successful or failed). More importantly, will have to override the Do method, which is actually responsible of doing the work.
+Implementations will have to override the Do method, which is actually responsible of doing the work.
 
 ## Batches
 
-The framework also provide an abstract class that introduces the concept of a batch. You can inherit this class if you have work that can be initially split and run in parallel but needs to be some degree of synchronization at the end. As you can see, there is not a huge difference with the implemented IWorkItem interface, except that there is a concept of work done in every work item, and work done in the last one (for synchronization). The work is deferred to the last work item executed in the consumers so that no synchronization is needed with the producer, who doesn't need to wait for any batch to be consumed, and can continue to produce, keeping the work queue as busy as possible.
+The framework also provide an abstract class that introduces the concept of a batch. You can inherit this class if you have work that can be initially split and run in parallel but needs to be some degree of synchronization at the end. As you can see, there is not a huge difference with the implemented IWorkItem interface, except that there is a concept of work done in every work item, and work done in the last one (for synchronization). The work is deferred to the last work item executed in the consumers so that no synchronization is needed with the producer, who doesn't need to wait for any batch to be consumed, and can continue to produce, keeping the work queue as busy as possible. Moreover, there is a concept of Id (a unique identifier for every work item), WorkItemStatus, expressing the status of the work item (scheduled, successful or failed) and Result, which will store any result that will be required in the DoFinally.
 
 ```csharp
 public class YourBatchedWorkItem : AbstractBatchedWorkItem
 {
+    private readonly CancellationToken _cancellationToken;
+
+    protected WorkBatch Batch { get; }
+
+    public string Id { get; }
+
+    public WorkItemStatus WorkItemStatus { get; protected set; }
+    public object Result { get; protected set; }
+
     public YourBatchedWorkItem(
         string id, WorkBatch workBatch, CancellationToken cancellationToken) 
         : base(id, workBatch, cancellationToken)
     {
+        Id = id;
+        Batch = batch;
+        _cancellationToken = cancellationToken;
     }
 
     protected override void DoAlways(CancellationToken cancellationToken)
     {
-       // Do in every work item of the batch
+        try
+        {
+            // Do something in every work item of the batch
+
+            WorkItemStatus = WorkItemStatus.Successful;
+            Result = someResult;
+        } catch(Exception e)
+        {
+            // Do something with e
+            WorkItemStatus = WorkItemStatus.Failed;
+            Result = exceptionResult;
+        }
+       
     }
 
     protected override void DoFinally(CancellationToken cancellationToken)
