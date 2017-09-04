@@ -33,17 +33,18 @@ public class YourBatchedWorkItem : AbstractBatchedWorkItem
         _cancellationToken = cancellationToken;
     }
 
+    // Executed in every work item of the batch
     protected override void DoAlways(CancellationToken cancellationToken)
     {
         try
         {
-            // Do something in every work item of the batch
+            // ...
 
             WorkItemStatus = WorkItemStatus.Successful;
             Result = someResult;
         } catch(Exception e)
         {
-            // Do something with e
+            // ...
 
             WorkItemStatus = WorkItemStatus.Failed;
             Result = exceptionResult;
@@ -51,19 +52,27 @@ public class YourBatchedWorkItem : AbstractBatchedWorkItem
        
     }
 
+    // Executed in the last work item only
+    // (every other element is guranteed to be finished)
     protected override void DoFinally(CancellationToken cancellationToken)
     {
-        // Do in the last work item only
-        // (every other element is guranteed to be finished)
-
-        foreach (var workItem in Batch.CompletedWorkItems)
+        try
         {
-            if (workItem.WorkItemStatus == WorkItemStatus.Failed)
-            {
-                // ...
-            }
+            // ...
 
-            // Do something with workItem.Result
+            foreach (var workItem in Batch.CompletedWorkItems)
+            {
+                if (workItem.WorkItemStatus == WorkItemStatus.Failed)
+                {
+                    // ...
+                }
+
+                // Do something with workItem.Result
+            }
+        } 
+        catch(Exception e)
+        {
+            // ...
         }
     }
 }
