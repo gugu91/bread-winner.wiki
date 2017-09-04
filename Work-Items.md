@@ -55,6 +55,16 @@ public class YourBatchedWorkItem : AbstractBatchedWorkItem
     {
         // Do in the last work item only
         // (every other element is guranteed to be finished)
+
+        foreach (var workItem in Batch.CompletedWorkItems)
+        {
+            if (workItem.WorkItemStatus == WorkItemStatus.Failed)
+            {
+                // ...
+            }
+
+            // Do something with workItem.Result
+        }
     }
 }
 ```
