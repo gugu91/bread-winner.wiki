@@ -11,8 +11,6 @@ workerPoolBuilder.Build().Start(cancellationToken);
 
 ```
 
-## Using Bread Winner in Owin
-
 [configuration]: https://github.com/gugu91/bread-winner/wiki/Configuration
 [workItems]: https://github.com/gugu91/bread-winner/wiki/Work-Items
 [iWorkItemFactory]: https://github.com/gugu91/bread-winner/wiki/Work-Item-Factory
