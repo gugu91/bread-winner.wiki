@@ -15,9 +15,9 @@ workerPool.Start(cancellationToken);
 ```
 The example above use the baked in scheduled producer. Breadwinner also exposes an Abstract Producer that you can extend if you have needs that cannot be met by a time schedule.
 
-Breadwinner starts jobs in order of registration, so make sure to register producers first. This is especially necessary if you are planning to use blocking startup work items (see [startup barrier][startupBarrier]).
+Breadwinner starts jobs in order of registration, so make sure to register producers first. This is especially necessary if you are planning to use [blocking startup work items][startupBarrier].
 
 [configuration]: https://github.com/gugu91/bread-winner/wiki/Configuration
 [workItems]: https://github.com/gugu91/bread-winner/wiki/Work-Items
 [iWorkItemFactory]: https://github.com/gugu91/bread-winner/wiki/Work-Item-Factory
-[startupBarrier]: https://github.com/gugu91/bread-winner/wiki/Startup-Barrier
+[startupBarrier]: https://github.com/gugu91/bread-winner/wiki/Blocking-Startup-Work-Items
