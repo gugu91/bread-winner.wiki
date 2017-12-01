@@ -2,12 +2,15 @@ Setup is pretty easy providing that:
 * you have created the concrete classes implementing the required interfaces (see [work items][workItems] and [work item factory interface][iWorkItemFactory])
 * you have a cancellation token that will be cancelled when closing your application or when needed. The entire lifecycle of the workers is managed through the cancellation token, so beware that when a cancellation is requested on the passed token, the pool will stop. You can configure the amount of time that will be waited before forcing the pool to stop (see [configuration][configuration])
 
+Everything is managed through the worker pool builder, which will allow you to configure a worker pool with one or more producers, a fixed number of consumers and possibly a set of standalone scheduled jobs.
+
 ```csharp
 var workerPoolBuilder = new WorkerPoolBuilder(startupBarrier)
     .WithScheduledProducer(producerCheckSchedule, workFactory)
     .WithNConsumers(consumers);
 
-workerPoolBuilder.Build().Start(cancellationToken);
+var workerPool = workerPoolBuilder.Build();
+workerPool.Start(cancellationToken);
 
 ```
 
