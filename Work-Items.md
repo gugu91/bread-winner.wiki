@@ -22,6 +22,11 @@ public class DummyWorkItem : IWorkItem
 ```
 ## Work Item Factories and Factory Methods
 
+How does the producer know how to split the work? You have to tell him.
+If you are using the baked in scheduled producer, you will have to either use a factory or a factory method and pass it to the producer. If you implemented your own producer that's entirely up to you.
+
+When we created the scheduled producer in the [setup][setup], we passed an object reference to a workItemFactory object, together with a schedule. As schedule is nothing else than a Timespan, whilst the workItemFactory is implementing the IWorkItemFactory interface. You could use factory methods instead of the factory and save yourself another class (I prefer implementing the factory for code cleanness and testability).
+
 ## Batches
 
 The framework also provide an abstract class that introduces the concept of a batch. You can inherit this class if you have work that can be initially split and run in parallel but needs to be some degree of synchronization at the end. As you can see, there is not a huge difference with the implemented IWorkItem interface, except that there is a concept of work done in every work item, and work done in the last one (for synchronization). The work is deferred to the last work item executed in the consumers so that no synchronization is needed with the producer, who doesn't need to wait for any batch to be consumed, and can continue to produce, keeping the work queue as busy as possible. Moreover, there is a concept of Id (a unique identifier for every work item), WorkItemStatus, expressing the status of the work item (scheduled, successful or failed) and Result, which will store any result that will be required in the DoFinally.
