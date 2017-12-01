@@ -20,6 +20,7 @@ public class DummyWorkItem : IWorkItem
     }
 }
 ```
+## Work item factories and factory methods
 
 ## Batches
 
