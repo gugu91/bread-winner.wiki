@@ -30,12 +30,14 @@ When we created the scheduled producer in the [setup][setup], we passed an objec
 ```csharp
 public class DummyWorkItemFactory : IBatchedWorkItemFactory
 {
-    public IEnumerable<IWorkItem> CreateStartupWorkItems(CancellationToken cancellationToken)
+    public IEnumerable<IWorkItem> CreateStartupWorkItems(
+        CancellationToken cancellationToken)
     {
         // This will be called at the startup of the producer only
     }
 
-    public IEnumerable<IWorkItem> CreateWorkItems(CancellationToken cancellationToken)
+    public IEnumerable<IWorkItem> CreateWorkItems(
+        CancellationToken cancellationToken)
     {
         // This will be called on a schedule
     }
