@@ -43,6 +43,37 @@ public class DummyWorkItemFactory : IBatchedWorkItemFactory
 ```
 This is not particularly, and the only concept that you have to keep in mind is that Breadwinner gives you the possibility of creating very different work items at startup. Whilst the reason behind this choice might not be apparent yet, it will become clearer when we introduce the concepts of a blocking startup and work batches. If you don't want top use this feature, simply leave the method empty or create some standard work items. There is an in the work pool builder that allows you to create a scheduled producer without any startup method.
 
+## Batched work items and factory
+
+```csharp
+public class DummyWorkItemFactory : IBatchedWorkItemFactory
+{
+    public IEnumerable<BatchedWorkItem>CreateStartupWorkItems(IWorkBatchFactory workBatchFactory, CancellationToken cancellationToken)
+    {
+        return GetWorkItems(workBatchFactory, true);
+    }
+
+    public IEnumerable<BatchedWorkItem> CreateWorkItems(IWorkBatchFactory workBatchFactory, CancellationToken cancellationToken)
+    {
+        return GetWorkItems(workBatchFactory))
+    }
+
+    private IEnumerable<BatchedWorkItem> GetWorkItems(IWorkBatchFactory workBatchFactory, bool startup = false)
+    {
+        var workBatch = workBatchFactory.Create(3, new DummyWorkBatch(), startup: startup);
+
+        var workItems = new List<BatchedWorkItem>();
+
+        for (var i = 0; i < 3; i++)
+        {
+            workItems.Add(new BatchedWorkItem(workBatch, new DummyWorkItem(i.ToString())));
+        }
+
+        return workItems;
+    }
+}
+```
+
 ## Batches
 
 The framework also provide an abstract class that introduces the concept of a batch. You can inherit this class if you have work that can be initially split and run in parallel but needs to be some degree of synchronization at the end. As you can see, there is not a huge difference with the implemented IWorkItem interface, except that there is a concept of work done in every work item, and work done in the last one (for synchronization). The work is deferred to the last work item executed in the consumers so that no synchronization is needed with the producer, who doesn't need to wait for any batch to be consumed, and can continue to produce, keeping the work queue as busy as possible. Moreover, there is a concept of Id (a unique identifier for every work item), WorkItemStatus, expressing the status of the work item (scheduled, successful or failed) and Result, which will store any result that will be required in the DoFinally.
