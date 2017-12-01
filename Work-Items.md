@@ -1,9 +1,33 @@
-The first thing you will need is to create a Work Item that will have implement the IWorkItem interface. They can be viewed as unit of work to do. Work items will be queued by the producer and consumed by the consumers.
+The first thing you will need is to implement the IWorkItem interface in your application (unless you are planning to use standalone scheduled jobs only that not require a producer-consumer/divide&conquer strategy). Work items can be viewed as unit of work to do. They will be queued by the producer and consumed by the consumers.
+
+Below a very simple example
 
 ```csharp
-public interface IWorkItem
+public class DummyWorkItem : IWorkItem
 {
-    void Do(CancellationToken cancellationToken);
+    public static int _seed = 10;
+
+    public static int Seed => Interlocked.Add(ref _seed, 10);
+
+    public string Id { get; }
+
+    public DummyWorkItem(string id)
+    {
+        Id = id;
+    }
+
+    public WorkItemResult Do(CancellationToken cancellationToken)
+    {
+        FormattedConsole.WriteLine($"Consumer {Thread.CurrentThread.ManagedThreadId} consuming {Id}");
+
+        var rand = new Random(Seed);
+        var timeTaken = rand.Next(0, 9);
+        cancellationToken.WaitHandle.WaitOne(timeTaken * 1000);
+
+        FormattedConsole.WriteLine($"Consumer {Thread.CurrentThread.ManagedThreadId} consumed {Id}, time taken: {timeTaken}");
+
+        return new WorkItemResult(WorkStatus.Successful);
+    }
 }
 ```
 Implementations will have to override the Do method, which is actually responsible of doing the work.
