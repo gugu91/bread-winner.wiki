@@ -5,13 +5,15 @@ Setup is pretty easy providing that:
 Everything is managed through the worker pool builder, which will allow you to configure a worker pool with one or more producers, a fixed number of consumers and possibly a set of standalone scheduled jobs.
 
 ```csharp
-var workerPoolBuilder = new WorkerPoolBuilder(startupBarrier)
-    .WithScheduledProducer(producerCheckSchedule, workFactory)
-    .WithNConsumers(consumers);
+public void StartBreadWinner(Timespan producerCheckSchedule, IWorkItemFactory workFactory, int numberOfConsumers)
+{
+    var workerPoolBuilder = new WorkerPoolBuilder()
+        .WithScheduledProducer(producerCheckSchedule, workFactory)
+        .WithNConsumers(numberOfConsumers);
 
-var workerPool = workerPoolBuilder.Build();
-workerPool.Start(cancellationToken);
-
+    var workerPool = workerPoolBuilder.Build();
+    workerPool.Start(cancellationToken);
+}
 ```
 The example above use the baked in scheduled producer. Breadwinner also exposes an Abstract Producer that you can extend if you have needs that cannot be met by a time schedule.
 
