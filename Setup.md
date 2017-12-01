@@ -15,4 +15,4 @@ workerPoolBuilder.Build().Start(cancellationToken);
 
 [configuration]: https://github.com/gugu91/bread-winner/wiki/Configuration
 [workItems]: https://github.com/gugu91/bread-winner/wiki/Work-Items
-[iWorkItemFactory]: https://github.com/gugu91/bread-winner/wiki/IWorkItemFactory
+[iWorkItemFactory]: https://github.com/gugu91/bread-winner/wiki/Work-Item-Factory
