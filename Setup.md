@@ -5,7 +5,10 @@ Setup is pretty easy providing that:
 Everything is managed through the worker pool builder, which will allow you to configure a worker pool with one or more producers, a fixed number of consumers and possibly a set of standalone scheduled jobs.
 
 ```csharp
-public void StartBreadWinner(Timespan producerCheckSchedule, IWorkItemFactory workFactory, int numberOfConsumers)
+public void StartBreadWinner(
+    Timespan producerCheckSchedule,
+    IWorkItemFactory workFactory,
+    int numberOfConsumers)
 {
     var workerPoolBuilder = new WorkerPoolBuilder()
         .WithScheduledProducer(producerCheckSchedule, workFactory)
