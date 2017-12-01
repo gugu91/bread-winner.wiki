@@ -1,6 +1,6 @@
 The first thing you will need is to implement the IWorkItem interface in your application (unless you are planning to use standalone scheduled jobs only that not require a producer-consumer/divide&conquer strategy). Work items can be viewed as unit of work to do. They will be queued by the producer and consumed by the consumers.
 
-Below a very simple example
+Your implementation will have a Do method, actually responsible of doing the one piece of the work that has been split by the producer. Below a very simple example:
 
 ```csharp
 public class DummyWorkItem : IWorkItem
@@ -20,7 +20,6 @@ public class DummyWorkItem : IWorkItem
     }
 }
 ```
-Implementations will have to override the Do method, which is actually responsible of doing the work.
 
 ## Batches
 
