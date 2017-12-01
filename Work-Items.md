@@ -48,25 +48,30 @@ This is not particularly, and the only concept that you have to keep in mind is 
 ```csharp
 public class DummyWorkItemFactory : IBatchedWorkItemFactory
 {
-    public IEnumerable<BatchedWorkItem>CreateStartupWorkItems(IWorkBatchFactory workBatchFactory, CancellationToken cancellationToken)
+    public IEnumerable<BatchedWorkItem>CreateStartupWorkItems(
+        IWorkBatchFactory workBatchFactory, CancellationToken cancellationToken)
     {
         return GetWorkItems(workBatchFactory, true);
     }
 
-    public IEnumerable<BatchedWorkItem> CreateWorkItems(IWorkBatchFactory workBatchFactory, CancellationToken cancellationToken)
+    public IEnumerable<BatchedWorkItem> CreateWorkItems(
+        IWorkBatchFactory workBatchFactory, CancellationToken cancellationToken)
     {
         return GetWorkItems(workBatchFactory))
     }
 
-    private IEnumerable<BatchedWorkItem> GetWorkItems(IWorkBatchFactory workBatchFactory, bool startup = false)
+    private IEnumerable<BatchedWorkItem> GetWorkItems(
+        IWorkBatchFactory workBatchFactory, bool startup = false)
     {
-        var workBatch = workBatchFactory.Create(3, new DummyWorkBatch(), startup: startup);
+        var workBatch = 
+            workBatchFactory.Create(3, new DummyWorkBatch(), startup: startup);
 
         var workItems = new List<BatchedWorkItem>();
 
         for (var i = 0; i < 3; i++)
         {
-            workItems.Add(new BatchedWorkItem(workBatch, new DummyWorkItem(i.ToString())));
+            workItems.Add(
+                new BatchedWorkItem(workBatch, new DummyWorkItem(i.ToString())));
         }
 
         return workItems;
