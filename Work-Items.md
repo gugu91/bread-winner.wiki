@@ -83,6 +83,31 @@ public class DummyWorkItemFactory : IBatchedWorkItemFactory
 
 ## Batches
 
+```csharp
+public class DummyWorkBatch : IWorkBatch
+{
+    public string Id { get; }
+
+    public DummyWorkBatch()
+    {
+        Id = Guid.NewGuid().ToString();
+    }
+
+    public void DoFinally(
+        WorkItemResult result, CancellationToken cancellationToken)
+    {
+        // Finalize your workbatch
+
+        // Use result.Data to access the data stored in the result 
+        // of each work item all aggregated in one collection
+
+        // Use result.Status to assess the overall status of the DummyWorkBatch.
+        // If work item failed it will be failed, 
+        // if all of them were successfull it will be successful
+    }
+}
+```
+
 ## Error handling
 
 This library makes the assumption that all methods that are run in each and every one of its workers are safe. This includes the Do, DoAlways and DoFinally methods mentioned above. This methods will also have to set the status of the work items to failed, when appropriate, in the exception handling.
