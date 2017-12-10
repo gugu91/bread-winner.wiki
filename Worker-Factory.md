@@ -1,1 +1,0 @@
-You will need to use the WorkerFactory to create objects of this library. Creating some consumers, a scheduled job or a pool is pretty straight forward. Creating a producer requires a factory method that will tell the factory how to instantiate your concrete producer.
