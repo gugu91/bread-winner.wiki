@@ -1,10 +1,9 @@
 # [Bread Winner][home]
-* [Setup][setup]
+* [Getting started][setup]
 * [Configuration][configuration]
 * [Work Items][workItems]
 
 [home]: https://github.com/gugu91/bread-winner/wiki
-[setup]: https://github.com/gugu91/bread-winner/wiki/Setup
 [configuration]: https://github.com/gugu91/bread-winner/wiki/Configuration
 [workItems]: https://github.com/gugu91/bread-winner/wiki/Work-Items
-[setup]: https://github.com/gugu91/bread-winner/wiki/Setup
+[setup]: https://github.com/gugu91/bread-winner/wiki/Getting-started
