@@ -1,7 +1,10 @@
-## Work Item Factories and Factory Methods
+How does the producer know how to split the work?
 
-How does the producer know how to split the work? You have to tell him.
-If you are using the baked in scheduled producer, you will have to either use a factory or a factory method and pass it to the producer. If you implemented your own producer that's entirely up to you.
+If you are using the baked in scheduled producer, you will have to either use a factory or a factory method and pass it to the producer.
+
+If you implemented your own producer that's entirely up to you. It is strongly recommended to go through the library code and understanding its mechanisms before trying to use a custom producer. For simplicity the current documentation will only take into account the usage of the built-in scheduled producer as it suits most needs.
+
+## Work Item Factories and Factory Methods
 
 When we created the scheduled producer in the [setup][setup], we passed an object reference to a workItemFactory object, together with a schedule. As schedule is nothing else than a Timespan, whilst the workItemFactory is implementing the IWorkItemFactory interface. You could use factory methods instead of the factory and save yourself another class (I prefer implementing the factory for code cleanness and testability). Again, a very simple example:
 
