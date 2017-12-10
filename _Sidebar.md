@@ -1,4 +1,5 @@
-# [Bread Winner][home]
+# Bread Winner
+* [Home][home]
 * [Getting started][setup]
 * [Configuration][configuration]
 * [Work Items][workItems]
