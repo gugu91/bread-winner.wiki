@@ -2,7 +2,7 @@
 * [Installing][installing]
 * [Setup][setup]
 * [Configuration][configuration]
-**[Work Items][workItems]
+** [Work Items][workItems]
 * [Work Items][workItems]
 
 [home]: https://github.com/gugu91/bread-winner/wiki
