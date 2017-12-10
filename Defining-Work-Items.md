@@ -20,3 +20,7 @@ public class DummyWorkItem : IWorkItem
     }
 }
 ```
+
+## Error handling
+
+This library makes the assumption that all methods that are run in each and every one of its workers are safe. This includes the Do method mentioned above.
