@@ -11,7 +11,6 @@
 * [Consumers][consumers]
 * [Scheduled Jobs][scheduledJobs]
 * [Worker Pool][workerPool]
-* [Worker Factory][workerFactory]
 
 [home]: https://github.com/gugu91/bread-winner/wiki
 [installing]: https://github.com/gugu91/bread-winner/wiki/Installing
@@ -22,5 +21,4 @@
 [consumers]: https://github.com/gugu91/bread-winner/wiki/Consumers
 [scheduledJobs]: https://github.com/gugu91/bread-winner/wiki/Scheduled-Jobs
 [workerPool]: https://github.com/gugu91/bread-winner/wiki/Worker-Pool
-[workerFactory]: https://github.com/gugu91/bread-winner/wiki/Worker-Factory
 [setup]: https://github.com/gugu91/bread-winner/wiki/Setup
