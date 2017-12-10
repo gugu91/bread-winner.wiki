@@ -20,7 +20,3 @@ public class DummyWorkItem : IWorkItem
     }
 }
 ```
-
-## Error handling
-
-This library makes the assumption that all methods that are run in each and every one of its workers are safe. This includes the Do and DoFinally methods mentioned above. These methods will also have to set the status of the work items to failed, when appropriate, in the exception handling.
